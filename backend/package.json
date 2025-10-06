@@ -1,0 +1,52 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "private": true,
+  "main": "build/index.js",
+  "scripts": {
+    "dev": "yarn build && yarn start",
+    "prebuild": "rimraf ./build",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node build/index.js",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+
+    "typeorm": "ts-node ../node_modules/typeorm/cli.js -d src/infrastructure/configs/datasource.ts",
+
+    "pretypeorm:migration:generate": "yarn db:up",
+    "typeorm:migration:generate": "npm run typeorm -- migration:generate src/infrastructure/migrations/init",
+    "posttypeorm:migration:generate": "yarn db:down",
+
+    "pretypeorm:migration:run": "yarn db:up",
+    "typeorm:migration:run": "npm run typeorm -- migration:run",
+    "posttypeorm:migration:run": "yarn db:down",
+
+    "pretypeorm:migration:revert": "yarn db:up",
+    "typeorm:migration:revert": "npm run typeorm -- migration:revert",
+    "posttypeorm:migration:revert": "yarn db:down",
+
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down postgres",
+
+    "db:seed": "ts-node src/seeds/seed.ts",
+    "compose:db:seed": "node build/seeds/seed.js"
+  },
+  "dependencies": {
+    "@fastify/cors": "11.1.0",
+    "bind-decorator": "1.0.11",
+    "fastify": "5.6.1",
+    "fastify-ip": "2.0.0",
+    "lodash": "4.17.21",
+    "pg": "8.11.3",
+    "typeorm": "0.3.20"
+  },
+  "devDependencies": {
+    "@types/lodash": "4.17.20",
+    "@types/node": "20.11.30",
+    "eslint": "8.57.1",
+    "rimraf": "^6.0.1",
+    "ts-node": "7.0.1",
+    "tsconfig-paths": "^4.2.0",
+    "typescript": "5.3.2"
+  }
+}

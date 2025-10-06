@@ -1,0 +1,36 @@
+{
+    "services": {
+        "database": {
+            "host": "postgres",
+            "port": 5432,
+            "username": "postgres",
+            "password": "postgres",
+            "database": "ideas",
+            "logging": true
+        },
+        "applicationServer": {
+            "prefix": "/api",
+            "http": {
+                "type": "fastify",
+                "port": 4000,
+                "host": "0.0.0.0",
+                "corsOrigin": [
+                    "http://localhost:3000"
+                ],
+                "credentials": true
+            }
+        },
+        "managementServer": {
+            "prefix": "/manage",
+            "http": {
+                "type": "fastify",
+                "port": 4001,
+                "host": "0.0.0.0",
+                "corsOrigin": "*"
+            }
+        },
+        "voteService": {
+            "maxDistinctIdeasPerIp": 10
+        }
+    }
+}
